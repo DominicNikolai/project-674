@@ -1,21 +1,134 @@
----
----
-
-<div class="content">
-  <div class="eq">
-    <input
-      type="range"
-      id="equalizer"
-      value="50"
-      autocomplete="off"
-      max="100"
-    />
-    <span class="level"></span>
+<div class='content'>
+  <div class='eq'>
+    <input type='range' id='equalizer' value='50' autocomplete='off' max='100' />
+    <span class='level'></span>
   </div>
 </div>
 
 <style is:global>
-  html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}table{border-collapse:collapse;border-spacing:0}
+  html,
+  body,
+  div,
+  span,
+  applet,
+  object,
+  iframe,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  blockquote,
+  pre,
+  a,
+  abbr,
+  acronym,
+  address,
+  big,
+  cite,
+  code,
+  del,
+  dfn,
+  em,
+  img,
+  ins,
+  kbd,
+  q,
+  s,
+  samp,
+  small,
+  strike,
+  strong,
+  sub,
+  sup,
+  tt,
+  var,
+  b,
+  u,
+  i,
+  center,
+  dl,
+  dt,
+  dd,
+  ol,
+  ul,
+  li,
+  fieldset,
+  form,
+  label,
+  legend,
+  table,
+  caption,
+  tbody,
+  tfoot,
+  thead,
+  tr,
+  th,
+  td,
+  article,
+  aside,
+  canvas,
+  details,
+  embed,
+  figure,
+  figcaption,
+  footer,
+  header,
+  hgroup,
+  menu,
+  nav,
+  output,
+  ruby,
+  section,
+  summary,
+  time,
+  mark,
+  audio,
+  video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+  }
+  article,
+  aside,
+  details,
+  figcaption,
+  figure,
+  footer,
+  header,
+  hgroup,
+  menu,
+  nav,
+  section {
+    display: block;
+  }
+  body {
+    line-height: 1;
+  }
+  ol,
+  ul {
+    list-style: none;
+  }
+  blockquote,
+  q {
+    quotes: none;
+  }
+  blockquote:before,
+  blockquote:after,
+  q:before,
+  q:after {
+    content: '';
+    content: none;
+  }
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
 
   :root {
     --sz: 1.5vmin;
@@ -46,11 +159,12 @@
 
   body::before,
   body::after {
-    content: "";
+    content: '';
     position: absolute;
     width: 100%;
     height: 100%;
-    background: repeating-conic-gradient(
+    background:
+      repeating-conic-gradient(
         #0002 0.000095%,
         #fff0 0.0005%,
         #fff0 0.005%,
@@ -67,7 +181,7 @@
     z-index: -1;
   }
 
-  input[type="range"] {
+  input[type='range'] {
     transform: rotate(-90deg);
     transform-origin: center;
     width: 65%;
@@ -78,7 +192,8 @@
     --c3: #303038;
     --c2: #27282b;
     --sh: calc(calc(var(--eqz1) - 14) * 100%);
-    --bg-thumb: radial-gradient(
+    --bg-thumb:
+      radial-gradient(
         circle at calc(var(--sz) * -4) 27%,
         rgb(var(--lg) / var(--sh)),
         calc(var(--sz) * 3.25),
@@ -96,7 +211,8 @@
         #fff0 calc(var(--sz) * 1)
       ),
       radial-gradient(
-        ellipse at calc(50% - calc(var(--sz) * 1)) calc(calc(100% + var(--sz) * 0.5)),
+        ellipse at calc(50% - calc(var(--sz) * 1))
+          calc(calc(100% + var(--sz) * 0.5)),
         var(--c3) calc(var(--sz) * 0.25),
         #fff0 calc(var(--sz) * 1)
       ),
@@ -125,24 +241,25 @@
       var(--c1);
   }
 
-  input[type="range"]:focus,
-  input[type="range"]:focus::-webkit-slider-runnable-track {
+  input[type='range']:focus,
+  input[type='range']:focus::-webkit-slider-runnable-track {
     outline: none;
   }
 
-  input[type="range"],
-  input[type="range"]::-webkit-slider-runnable-track,
-  input[type="range"]::-webkit-slider-thumb {
+  input[type='range'],
+  input[type='range']::-webkit-slider-runnable-track,
+  input[type='range']::-webkit-slider-thumb {
     -webkit-appearance: none;
   }
 
-  input[type="range"]::-webkit-slider-thumb {
+  input[type='range']::-webkit-slider-thumb {
     width: calc(var(--sz) * 7.5);
     height: calc(var(--sz) * 7.5);
     border-radius: calc(var(--sz) * 1.5);
     margin-top: calc(var(--sz) * -3.6);
     cursor: pointer;
-    box-shadow: -3.5vmin 0 1.5vmin -3.25vmin rgb(var(--lg) / var(--sh)),
+    box-shadow:
+      -3.5vmin 0 1.5vmin -3.25vmin rgb(var(--lg) / var(--sh)),
       0 0 calc(var(--sz) * 0.25) calc(var(--sz) * 0.25) var(--c1) inset,
       0 0 calc(var(--sz) * 0.35) 0 #0008,
       calc(var(--sz) * -1) 0 calc(var(--sz) * 1) calc(var(--sz) * 0.25) #0006;
@@ -162,13 +279,14 @@
     background-color: var(--c1);
   }
 
-  input[type="range"]::-moz-range-thumb {
+  input[type='range']::-moz-range-thumb {
     width: calc(var(--sz) * 7.5);
     height: calc(var(--sz) * 7.5);
     border-radius: calc(var(--sz) * 1.5);
     margin-top: calc(var(--sz) * -5.6);
     cursor: pointer;
-    box-shadow: -3.5vmin 0 1.5vmin -3.25vmin rgb(var(--lg) / var(--sh)),
+    box-shadow:
+      -3.5vmin 0 1.5vmin -3.25vmin rgb(var(--lg) / var(--sh)),
       0 0 calc(var(--sz) * 0.25) calc(var(--sz) * 0.25) var(--c1) inset,
       0 0 calc(var(--sz) * 0.35) 0 #0008,
       calc(var(--sz) * -1) 0 calc(var(--sz) * 1) calc(var(--sz) * 0.25) #0006;
@@ -188,7 +306,7 @@
     background-color: #fff0;
   }
 
-  input[type="range"]::-webkit-slider-runnable-track {
+  input[type='range']::-webkit-slider-runnable-track {
     background-image: linear-gradient(
       90deg,
       #fff0 calc(var(--sz) * 3),
@@ -199,7 +317,7 @@
     height: calc(var(--sz) * 0.2);
   }
 
-  input[type="range"]::-moz-range-track {
+  input[type='range']::-moz-range-track {
     background-image: linear-gradient(
       90deg,
       #fff0 calc(var(--sz) * 3),
@@ -241,7 +359,7 @@
 
   .eq::before,
   .eq::after {
-    content: "";
+    content: '';
     width: calc(var(--sz) * 1.25);
     height: 100%;
     background: #272729;
@@ -253,8 +371,10 @@
 
   .eq::after {
     height: 100%;
-    box-shadow: 0 0 calc(var(--sz) * 0.5) 0 rgb(var(--lg)) inset,
-      -1px -1px 2px 0 #0008, 1px 1px 2px 0 #fff3;
+    box-shadow:
+      0 0 calc(var(--sz) * 0.5) 0 rgb(var(--lg)) inset,
+      -1px -1px 2px 0 #0008,
+      1px 1px 2px 0 #fff3;
     z-index: -1;
     bottom: calc(var(--sz) * 0);
     max-height: calc(calc(var(--eqz1) * 95 / 100) * 1%);
@@ -269,7 +389,7 @@
 
   .level::before,
   .level::after {
-    content: "";
+    content: '';
     position: absolute;
     width: calc(var(--sz) * 6);
     height: calc(var(--sz) * 36);
@@ -298,14 +418,14 @@
 </style>
 
 <script>
-  const equalizer = document.getElementById("equalizer") as HTMLInputElement;
+  const equalizer = document.getElementById('equalizer') as HTMLInputElement;
 
   function equalize(): void {
-    document.body.style.setProperty("--eqz1", equalizer.value);
+    document.body.style.setProperty('--eqz1', equalizer.value);
   }
 
-  equalizer.addEventListener("input", equalize);
-  equalizer.addEventListener("change", equalize);
+  equalizer.addEventListener('input', equalize);
+  equalizer.addEventListener('change', equalize);
 
   equalize();
 </script>
